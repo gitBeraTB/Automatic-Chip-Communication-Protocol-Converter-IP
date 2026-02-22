@@ -1,0 +1,16 @@
+# =============================================================================
+# Makefile.cocotb – called by each sim_* target in Makefile.
+# Holds the cocotb include in isolation to avoid circular dependency.
+# Variables MODULE, COCOTB_RESULTS_FILE, SIM, TOPLEVEL, VERILOG_SOURCES,
+# COMPILE_ARGS are passed in from the parent make invocation.
+# =============================================================================
+
+# Accept MODULE via env / command-line; convert to new cocotb name
+COCOTB_TEST_MODULES ?= $(MODULE)
+export COCOTB_TEST_MODULES
+
+COCOTB_RESULTS_FILE ?= sim/results.xml
+export COCOTB_RESULTS_FILE
+
+# Pull in Cocotb Makefile machinery
+include $(shell cocotb-config --makefiles)/Makefile.sim

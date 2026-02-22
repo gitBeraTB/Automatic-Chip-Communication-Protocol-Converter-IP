@@ -1,0 +1,20 @@
+# Simulation artifacts
+sim_build/
+sim/*.vcd
+sim/*.fst
+sim/*.xml
+*.vvp
+*.vcd
+*.fst
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Misc
+*.log
